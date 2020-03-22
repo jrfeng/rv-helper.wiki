@@ -131,7 +131,7 @@ public abstract class SelectableAdapter<Holder extends RecyclerView.ViewHolder &
 **使用步骤：**
 
 1. 创建一个 `ScrollToPositionHelper` 对象；
-2. 当要滚动到 RecyclerView 的某个位置时, 调用该对象的 `scrollToPosition(int)` 或者 `smoothScrollToPosition(int)` 方法即可。
+2. 当要滚动到 `RecyclerView` 的某个位置时, 调用该对象的 `scrollToPosition(int)` 或者 `smoothScrollToPosition(int)` 方法即可。
 
 **例：**
 
@@ -139,3 +139,5 @@ public abstract class SelectableAdapter<Holder extends RecyclerView.ViewHolder &
 ScrollToPositionHelper helper = new ScrollToPositionHelper(recyclerView);
 helper.scrollToPosition(40);
 ```
+
+**End**
