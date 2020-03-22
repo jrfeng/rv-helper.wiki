@@ -140,4 +140,6 @@ ScrollToPositionHelper helper = new ScrollToPositionHelper(recyclerView);
 helper.scrollToPosition(40);
 ```
 
-**End**
+---
+
+## End
