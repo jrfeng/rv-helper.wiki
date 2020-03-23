@@ -122,7 +122,7 @@ public abstract class SelectableAdapter<Holder extends RecyclerView.ViewHolder &
 
 **功能**：滚动到 `RecyclerView` 的某一 `Item` 位置时对该 `Item` 做背景闪动动画。
 
-**注意！该类不支持低于 `API Level 16` 的版本。**
+**注意！该帮助类最低支持版本为 `API Level 16`。**
 
 默认情况下，背景闪动动画的颜色为黄色（`Color.YELLOW`）；持续时为 `300ms`；插值器为 `LinearInterpolator`。
 
