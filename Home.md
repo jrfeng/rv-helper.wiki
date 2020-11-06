@@ -165,6 +165,8 @@ public class PositionAdapter extends RecyclerView.Adapter<PositionAdapter.ViewHo
         mPositionHelper = new PositionHelper<>(this);
     }
 
+    ...
+
     @Override
     public void onAttachedToRecyclerView(@NonNull RecyclerView recyclerView) {
         super.onAttachedToRecyclerView(recyclerView);
