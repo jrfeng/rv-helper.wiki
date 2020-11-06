@@ -1,8 +1,9 @@
-**`rv-helper` 提供了以下 `3` 个 `RecyclerView` 帮助类：**
+**`rv-helper` 提供了以下几个 `RecyclerView` 帮助类：**
 
-* [`ItemClickHelper`](https://github.com/jrfeng/rv-helper/blob/master/helper/src/main/java/recyclerview/helper/ItemClickHelper.java)：用于帮助处理 `RecyclerView` 中列表项的 **“点击/长按点击”** 事件。
-* [`SelectableHelper`](https://github.com/jrfeng/rv-helper/blob/master/helper/src/main/java/recyclerview/helper/SelectableHelper.java)：用于帮助实现 `RecyclerView` 中列表项的 **单选与多选** 功能。
-* [`ScrollToPositionHelper`](https://github.com/jrfeng/rv-helper/blob/master/helper/src/main/java/recyclerview/helper/ScrollToPositionHelper.java)：滚动到 `RecyclerView` 的某一 `Item` 位置时对该 `Item` 做 **背景闪动动画**。
+* [**`ItemClickHelper`**](#ItemClickHelper)：用于帮助处理 `RecyclerView` 中列表项的 **“点击/长按点击”** 事件。
+* [**`SelectableHelper`**](#SelectableHelper)：用于帮助实现 `RecyclerView` 中列表项的 **单选与多选** 功能。
+* [**`ScrollToPositionHelper`**](#ScrollToPositionHelper)：滚动到 `RecyclerView` 的某一 `Item` 位置时对该 `Item` 做 **背景闪动动画**。
+* [**`PositionHelper`**](#PositionHelper)：用于帮助维护 `RecyclerView` 中列表项的序号。
 
 ## ItemClickHelper
 
@@ -140,6 +141,67 @@ ScrollToPositionHelper helper = new ScrollToPositionHelper(recyclerView);
 helper.scrollToPosition(40);
 ```
 
+## PositionHelper
+
+**功能**：用于帮助维护 `RecyclerView` 中列表项的序号。
+
+当 `RecyclerView` 中的列表项发生增加、删除、移动时，`ViewHolder` 是无法感知到其顺序发生了改变。如果开发者仅在 `onBindViewHolder` 时使用 `adapter position` 来设置序号，由于列表项的数据并没有发生改变，因此不会重新绑定 `ViewHolder`，这就会导致列表项显示一个错误的序号。`PositionHelper` 可以帮助开发者处理这个问题，其能感知到列表项的增加、删除、移动事件，并且可以在 `ViewHolder` 的顺序发生改变时向其发出通知。
+
+**使用步骤:**
+
+1. 创建一个 `PositionHelper` 对象；
+2. 调用 `attachToRecyclerView(RecyclerView)` 方法将当前 `PositionHelper` 对象 附加到一个 `RecyclerView` 对象上；
+3. `ViewHolder` 需要实现 `PositionHelper.OnPositionChangeListener` 接口。
+
+**例：**
+
+```java
+public class PositionAdapter extends RecyclerView.Adapter<PositionAdapter.ViewHolder> {
+    ...
+    private PositionHelper<ViewHolder> mPositionHelper;
+
+    PositionAdapter(@NonNull List<String> items) {
+        ...
+        mPositionHelper = new PositionHelper<>(this);
+    }
+
+    @Override
+    public void onAttachedToRecyclerView(@NonNull RecyclerView recyclerView) {
+        super.onAttachedToRecyclerView(recyclerView);
+
+        // 附加到 RecyclerView
+        mPositionHelper.attachToRecyclerView(recyclerView);
+    }
+
+    @Override
+    public void onDetachedFromRecyclerView(@NonNull RecyclerView recyclerView) {
+        super.onDetachedFromRecyclerView(recyclerView);
+
+        // 分离 PositionHelper
+        mPositionHelper.detach();
+    }
+
+    // ViewHolder 需要实现监听器接口
+    public static class ViewHolder extends RecyclerView.ViewHolder implements PositionHelper.OnPositionChangeListener {
+        public TextView tvPosition;
+        ...
+
+        public ViewHolder(@NonNull View itemView) {
+            super(itemView);
+
+            tvPosition = itemView.findViewById(R.id.tvPosition);
+            ...
+        }
+
+        @Override
+        public void onPositionChanged(int oldPosition, int newPosition) {
+            // 更新 ViewHolder 的序号
+            tvPosition.setText(String.valueOf(newPosition));
+        }
+    }
+}
+```
+
 ---
 
-## End
+**End**
