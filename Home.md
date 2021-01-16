@@ -145,7 +145,7 @@ helper.scrollToPosition(40);
 
 **功能**：用于帮助维护 `RecyclerView` 中列表项的序号。
 
-当 `RecyclerView` 中的列表项发生增加、删除、移动时，`ViewHolder` 无法感知到其顺序发生了改变。如果开发者仅在 `onBindViewHolder` 时使用 `adapter position` 来设置列表项的序号，由于列表项的数据并没有发生改变，因此不会重新绑定 `ViewHolder`，这就会导致列表项显示一个错误的序号。`PositionHelper` 可以帮助开发者处理这个问题，它能感知到列表项的增加、删除、移动事件，并且可以在 `ViewHolder` 的顺序发生改变时向其发出通知。
+当 `RecyclerView` 中的列表项发生增加、删除、移动时，`ViewHolder` 无法感知到其顺序发生了改变。如果开发者仅在 `onBindViewHolder` 时使用 `adapter position` 来设置列表项的序号，由于列表项的数据并没有发生改变，因此不会重新绑定 `ViewHolder`，这就会导致列表项显示一个错误的序号。`PositionHelper` 可以帮助开发者处理这个问题，它能感知到列表项的增加、删除、移动事件，并且可以在 `ViewHolder` 的 `adapter position` 发生改变时向其发出通知。
 
 **使用步骤:**
 
