@@ -73,6 +73,7 @@ public abstract class ItemClickableAdapter<VH extends RecyclerView.ViewHolder> e
 **使用步骤:**
 
 1. 创建一个 `SelectableHelper` 对象；
+2. `ViewHolder` 需要实现 `SelectableHelper.Selectable` 接口，以便根据选中状态更新 UI。
 2. 调用 `attachToRecyclerView(RecyclerView)` 方法将当前 `SelectableHelper` 对象 附加到一个 `RecyclerView` 对象上；
 3. 在 `RecyclerView.Adapter` 的 `onBindViewHolder` 方法中调用当前 `SelectableHelper` 对象的 `updateSelectState(RecyclerView.ViewHolder, int)` 方法。
 
